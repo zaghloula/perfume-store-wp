@@ -33,6 +33,7 @@ h1,h2,h3,h4,p{margin:0}
 
 @media(max-width:900px){
 	.pf-header{min-height:64px;gap:10px}
+	.site-branding{margin-inline-end:auto}
 	.pf-menu-toggle{display:block}
 	.main-navigation{position:absolute;top:100%;inset-inline:0;margin:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -24px rgba(23,21,15,.7);display:none}
 	.site-header{position:sticky}
