@@ -57,8 +57,17 @@ def main() -> int:
                 "data": functions,
             },
             {"step": "writeFile", "path": "/wordpress/seed-content.php", "data": seed},
-            {"step": "wp-cli", "command": "wp theme activate astra-child"},
-            {"step": "wp-cli", "command": "wp eval-file seed-content.php"},
+            # Activate the child theme and import the demo content in one PHP step.
+            # (The blueprint "wp-cli" step downloads wp-cli.phar at run time and can
+            # fail on a slow connection, so this path avoids it entirely.)
+            {
+                "step": "runPHP",
+                "code": (
+                    "<?php require_once '/wordpress/wp-load.php';"
+                    "switch_theme('astra-child');"
+                    "require '/wordpress/seed-content.php';"
+                ),
+            },
         ],
     }
 
