@@ -199,6 +199,14 @@ html{-webkit-tap-highlight-color:rgba(178,138,77,.18)}
 .pf-motion .pf-hero__media.pf-reveal{transform:translateY(14px) scale(.985)}
 .pf-motion .pf-hero__media.pf-reveal.is-in{transform:none}
 
+/* --- Astra's own on-card badge and quick add-to-cart icon --- */
+.woocommerce ul.products li.product .ast-onsale-card{background:var(--gold)!important;color:#fff!important;border:0!important;border-radius:30px!important;padding:2px 14px!important;min-height:auto!important;font-size:0!important;line-height:1.9;font-weight:500;box-shadow:none!important;top:12px!important;inset-inline-start:12px!important;inset-inline-end:auto!important}
+.woocommerce ul.products li.product .ast-onsale-card::after{content:"خصم";font-size:12.5px;font-family:'Tajawal',sans-serif;line-height:1.9}
+.woocommerce ul.products li.product .ast-on-card-button:not(.ast-onsale-card){background:rgba(255,255,255,.94)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 8px 18px -10px rgba(23,21,15,.45)!important;transition:transform .25s var(--pf-ease),background-color .25s ease,color .25s ease}
+@media (hover:hover) and (pointer:fine){
+ .woocommerce ul.products li.product .ast-on-card-button:not(.ast-onsale-card):hover{background:var(--ink)!important;color:#fff!important;transform:translateY(-1px)}
+}
+
 /* --- touch: tap feedback instead of hover --- */
 @media (hover:none){
  .woocommerce ul.products li.product:active{transform:scale(.985)}
