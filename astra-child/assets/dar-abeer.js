@@ -118,13 +118,47 @@
 		var io = new IntersectionObserver(function (entries) {
 			for (var i = 0; i < entries.length; i++) {
 				if (entries[i].isIntersecting) {
-					entries[i].target.classList.add('is-in');
-					io.unobserve(entries[i].target);
+					show(entries[i].target);
 				}
 			}
 		}, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
+		function show(el) {
+			el.classList.add('is-in');
+			io.unobserve(el);
+		}
+
+		var pending = targets.slice();
+		var ticking = false;
+
+		// A jump (an in-page link, a restored scroll position) can move past a
+		// block before the observer ever sees it, which would leave that section
+		// invisible. This catches anything already at or above the fold.
+		function sweep() {
+			ticking = false;
+			var h = window.innerHeight || doc.clientHeight;
+			pending = pending.filter(function (el) {
+				if (el.getBoundingClientRect().top < h * 0.92) {
+					show(el);
+					return false;
+				}
+				return true;
+			});
+			if (!pending.length) {
+				window.removeEventListener('scroll', onScroll);
+			}
+		}
+
+		function onScroll() {
+			if (!ticking) {
+				ticking = true;
+				window.requestAnimationFrame(sweep);
+			}
+		}
+
 		targets.forEach(function (el) { io.observe(el); });
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.setTimeout(sweep, 150);
 	}
 
 	onReady(function () {
