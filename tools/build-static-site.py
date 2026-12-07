@@ -15,7 +15,6 @@ docs/assets/site.js are hand-written source and are left alone.
 """
 
 import re
-import shutil
 import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -69,6 +68,17 @@ PRODUCTS = [
         long="انطلاقة حمضية حادة من البرغموت والجريب فروت، تهدأ إلى قلب من الحبق وقاعدة من خشب الأرز. عطر صيفي منعش.",
     ),
 ]
+
+def motion_js():
+    """The child theme's motion script, inlined into each page.
+
+    Loading it as a separate file means a slow first fetch can beat the 2.5s
+    no-motion fallback in the head, which would drop the reveal class and show
+    the storefront with no animation at all. Inlined, it runs before first
+    paint and the animations are always there.
+    """
+    return (HERE.parent / "astra-child" / "assets" / "dar-abeer.js").read_text(encoding="utf-8")
+
 
 BRAND = "دار عَبير"
 TAGLINE = "عطور شرقية وفرنسية فاخرة"
@@ -148,6 +158,9 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:image" content="assets/img/hero.jpg">
+<script>
+__MOTION__
+</script>
 <script>document.documentElement.classList.add("pf-motion");setTimeout(function(){if(!window.__pfMotion){document.documentElement.classList.remove("pf-motion");}},2500);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,7 +172,6 @@ HEAD = """<!DOCTYPE html>
 """
 
 TAIL = """<div class="pf-toast" id="pf-toast" role="status" aria-live="polite"></div>
-<script src="assets/dar-abeer.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
@@ -216,7 +228,8 @@ def page(title, desc, body_class, main):
     # WooCommerce adds its own body class on every page of a store; the child
     # theme's product-grid CSS is scoped to it.
     body_class = "woocommerce " + body_class
-    head = HEAD.replace("__TITLE__", title).replace("__DESC__", desc).replace("__BODY__", body_class)
+    head = (HEAD.replace("__TITLE__", title).replace("__DESC__", desc)
+            .replace("__BODY__", body_class).replace("__MOTION__", motion_js()))
     return (head
             + HEADER + '\n<main id="primary" class="site-main">\n' + main
             + '\n</main>\n' + FOOTER + TAIL)
@@ -445,8 +458,9 @@ def sync_theme_assets():
     # fonts start downloading before this stylesheet is parsed.
     css = re.sub(r"^@import url\('https://fonts\.googleapis\.com[^\n]*\n", "", css, flags=re.M)
     (OUT / "assets" / "theme.css").write_text(css, encoding="utf-8")
-    shutil.copyfile(root / "astra-child" / "assets" / "dar-abeer.js",
-                    OUT / "assets" / "dar-abeer.js")
+    stale = OUT / "assets" / "dar-abeer.js"
+    if stale.exists():
+        stale.unlink()
 
 
 def main():

@@ -21,7 +21,7 @@ https://zaghloula.github.io/perfume-store-wp/
 - الملفات في `docs/`، ومتولّدة بـ `python3 tools/build-static-site.py` من نفس محتوى `seed/seed-content.php`، وبنفس كلاسات ووكومرس وأسترا، فالـ CSS والأنيميشن هو هو.
 - الصفحات: الرئيسية، المتجر، ٧ صفحات منتجات، من نحن، تواصل معنا.
 - السلة وإتمام الطلب مش موجودين في النسخة الثابتة: لو حد ضغط «أضف إلى السلة» جوه صفحة منتج بتظهر له رسالة صغيرة توضح كده.
-- بعد أي تعديل في القالب أو المحتوى: شغّل `python3 tools/build-static-site.py` وبعدين commit و push.
+- جيت هاب بيخدم الموقع من فرع `gh-pages` (root)، فبعد أي تعديل في القالب أو المحتوى: `python3 tools/build-static-site.py` ثم `git subtree push --prefix docs origin gh-pages`.
 
 ## لقطات الشاشة
 
