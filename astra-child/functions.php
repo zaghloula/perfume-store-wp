@@ -3,8 +3,8 @@
  * Dar Abeer - Astra child theme.
  *
  * Everything the storefront design needs that is not plain CSS lives here:
- * stylesheet loading, the Egyptian pound symbol, the shop grid settings,
- * WooCommerce theme support, and the custom footer markup.
+ * stylesheet loading, the motion script, the Egyptian pound symbol, the shop
+ * grid settings, WooCommerce theme support, and the custom footer markup.
  *
  * @package Dar_Abeer
  */
@@ -28,6 +28,23 @@ add_action(
 			get_stylesheet_uri(),
 			array( 'dar-abeer-parent' ),
 			wp_get_theme()->get( 'Version' )
+		);
+		wp_enqueue_script(
+			'dar-abeer',
+			get_stylesheet_directory_uri() . '/assets/dar-abeer.js',
+			array(),
+			wp_get_theme()->get( 'Version' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		// Set before first paint so reveal blocks start hidden without a flash,
+		// and drop the class again if the script itself never lands.
+		wp_add_inline_script(
+			'dar-abeer',
+			'document.documentElement.classList.add("pf-motion");setTimeout(function(){if(!window.__pfMotion){document.documentElement.classList.remove("pf-motion");}},2500);',
+			'before'
 		);
 	},
 	20

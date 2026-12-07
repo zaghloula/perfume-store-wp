@@ -26,6 +26,7 @@ RAW = "https://raw.githubusercontent.com/zaghloula/perfume-store-wp/main/playgro
 def main() -> int:
     css = (THEME / "style.css").read_text(encoding="utf-8")
     functions = (THEME / "functions.php").read_text(encoding="utf-8")
+    motion = (THEME / "assets" / "dar-abeer.js").read_text(encoding="utf-8")
     seed = SEED.read_text(encoding="utf-8")
 
     blueprint = {
@@ -46,6 +47,7 @@ def main() -> int:
                 "options": {"activate": True},
             },
             {"step": "mkdir", "path": "/wordpress/wp-content/themes/astra-child"},
+            {"step": "mkdir", "path": "/wordpress/wp-content/themes/astra-child/assets"},
             {
                 "step": "writeFile",
                 "path": "/wordpress/wp-content/themes/astra-child/style.css",
@@ -55,6 +57,11 @@ def main() -> int:
                 "step": "writeFile",
                 "path": "/wordpress/wp-content/themes/astra-child/functions.php",
                 "data": functions,
+            },
+            {
+                "step": "writeFile",
+                "path": "/wordpress/wp-content/themes/astra-child/assets/dar-abeer.js",
+                "data": motion,
             },
             {"step": "writeFile", "path": "/wordpress/seed-content.php", "data": seed},
             # Activate the child theme and import the demo content in one PHP step.
