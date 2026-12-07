@@ -65,6 +65,17 @@ add_filter( 'loop_shop_columns', function () { return 3; } );
 add_filter( 'loop_shop_per_page', function () { return 9; } );
 
 /**
+ * Arabic store strings.
+ *
+ * WooCommerce ships Arabic translations, but a fresh install does not always
+ * have the plugin language pack yet, so the buttons and the sale badge can fall
+ * back to English. These filters keep the storefront Arabic either way.
+ */
+add_filter( 'woocommerce_product_add_to_cart_text', function () { return 'أضف إلى السلة'; }, 10 );
+add_filter( 'woocommerce_product_single_add_to_cart_text', function () { return 'أضف إلى السلة'; }, 10 );
+add_filter( 'woocommerce_sale_flash', function () { return '<span class="onsale">خصم</span>'; }, 10 );
+
+/**
  * Custom store footer. Astra's own footer is hidden in style.css.
  */
 add_action(
